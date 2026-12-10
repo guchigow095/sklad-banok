@@ -1,0 +1,6 @@
+.wrap { max-width: 340px; margin: 12vh auto 0; padding: 0 14px; }
+.form { margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .wrap { margin-top: 8vh; }
+}

@@ -1,0 +1,23 @@
+.sum { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.info { flex: 1; min-width: 0; }
+.sub { font-size: 13px; color: var(--muted); }
+.comment { margin-top: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.qty { font-weight: 700; white-space: nowrap; }
+.actions { display: flex; gap: 6px; }
+.edit, .del, .cancel {
+  min-height: 40px; border: 0; background: var(--accent-soft); color: var(--text);
+  border-radius: 8px; padding: 6px 10px;
+}
+.editor { display: grid; gap: 8px; flex-basis: 100%; }
+.editor .actions > * { flex: 1; }
+.cancel { border: 1px solid var(--border); background: var(--surface); }
+.empty { color: var(--muted); padding: 8px 0; }
+
+@media (max-width: 400px) {
+  .item { flex-wrap: wrap; }
+  .info { flex-basis: calc(100% - 90px); }
+  .del { min-height: 40px; }
+  .actions { flex-wrap: wrap; }
+}

@@ -1,0 +1,10 @@
+.main { max-width: 680px; margin: 0 auto; padding: 16px 14px 40px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+.logout { margin-top: 24px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+  .main { padding: 12px 12px 28px; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .loading { padding: 28px 12px; }
+}

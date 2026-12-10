@@ -1,0 +1,6 @@
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px 5px; text-align: right; border-bottom: 1px solid var(--border); font-size: 15px; }
+.table th:first-child, .table td:first-child { text-align: left; }
+.table th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.empty { color: var(--muted); }

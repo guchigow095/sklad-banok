@@ -1,0 +1,9 @@
+.card { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; color: var(--text); }
+.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.title { display: block; font-size: 18px; overflow-wrap: anywhere; }
+.left { font-size: 30px; font-weight: 700; margin: 2px 0; }
+.small { font-size: 13px; color: var(--muted); }
+.stockList { display: grid; gap: 4px; margin-top: 8px; }
+.stockRow { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; }
+.stockRow span { min-width: 0; overflow-wrap: anywhere; }
+.stockRow b { white-space: nowrap; }

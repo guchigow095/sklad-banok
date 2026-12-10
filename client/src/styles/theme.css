@@ -1,0 +1,50 @@
+/* Общие цвета и базовые стили. Меняйте цвета здесь, они действуют везде. */
+:root {
+  --bg: #eef4f1;
+  --surface: #fbfdfc;
+  --text: #17302a;
+  --muted: #5f7a72;
+  --accent: #1f7a5c;
+  --accent-soft: #d8ede5;
+  --in: #1f7a5c;
+  --out: #b5472f;
+  --border: #cfe0d8;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b17; --surface: #16271f; --text: #e4f1ec; --muted: #92b0a5;
+    --accent: #4cc29b; --accent-soft: #1f3a30; --in: #4cc29b; --out: #f08a70;
+    --border: #2a4438; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+h1 { font-size: 24px; margin: 4px 0; }
+h2 { font-size: 17px; margin: 20px 0 8px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+input, select, textarea {
+  width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit;
+}
+textarea { min-height: 76px; resize: vertical; }
+button { font: inherit; cursor: pointer; }
+
+/* Общие мелкие классы, которые используют несколько компонентов */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.btn { width: 100%; margin-top: 14px; padding: 13px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; }
+.btn:disabled { opacity: .6; }
+.msg { margin-top: 8px; font-size: 14px; color: var(--out); min-height: 18px; }
+.msg.ok { color: var(--in); }
+.in-c { color: var(--in); }
+.out-c { color: var(--out); }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; min-width: 0; }
+
+@media (max-width: 600px) {
+  .row { flex-direction: column; gap: 4px; }
+  .btn { min-height: 44px; }
+}

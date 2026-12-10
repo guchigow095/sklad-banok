@@ -1,0 +1,11 @@
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.user { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; }
+.settings {
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface); color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .top { flex-wrap: wrap; }
+  .user { width: 100%; justify-content: space-between; }
+}
