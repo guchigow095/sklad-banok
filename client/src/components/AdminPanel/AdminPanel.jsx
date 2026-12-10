@@ -9,6 +9,7 @@ export default function AdminPanel({ config, meId, onChanged }) {
   const [users, setUsers] = useState([]);
   const [nu, setNu] = useState({ username: "", password: "", role: "staff" });
   const [confirmId, setConfirmId] = useState(null);
+  const [confirmItem, setConfirmItem] = useState(null);
   const [error, setError] = useState("");
   const syncedWhs = useRef(JSON.stringify(config.whs));
 
@@ -42,7 +43,19 @@ export default function AdminPanel({ config, meId, onChanged }) {
           {whs.map((name, i) => <option key={i} value={i}>{name}</option>)}
         </select>
         <label>Товары на складе</label>
-        <div>{config.itemsByWh[itemWh]?.join(", ") || "Пока нет"}</div>
+        <ul className={styles.list}>
+          {(config.itemsByWh[itemWh] || []).map((item) => (
+            <li key={item} className={styles.item}>
+              <div className={styles.info}>{item}</div>
+              <button className={styles.del} onClick={() => {
+                if (confirmItem !== item) { setConfirmItem(item); setTimeout(() => setConfirmItem(null), 3000); return; }
+                setConfirmItem(null);
+                run(async () => { await api.deleteItem(itemWh, item); await onChanged(); });
+              }}>{confirmItem === item ? "Точно?" : "Удалить"}</button>
+            </li>
+          ))}
+          {!config.itemsByWh[itemWh]?.length && <li className={styles.sub}>Пока нет</li>}
+        </ul>
         <label>Название товара</label>
         <input value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Например, 2 л или специи" />
         <button className="btn" onClick={() => run(async () => {

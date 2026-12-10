@@ -22,6 +22,7 @@ export const api = {
   updateMove: (id, move) => call("PUT", `/api/moves/${id}`, move),
   deleteMove: (id) => call("DELETE", `/api/moves/${id}`),
   saveConfig: (patch) => call("PUT", "/api/config", patch),
+  deleteItem: (wh, item) => call("PUT", "/api/config", { removeItem: item, wh }),
   users: () => call("GET", "/api/users"),
   addUser: (u) => call("POST", "/api/users", u),
   deleteUser: (id) => call("DELETE", `/api/users/${id}`),

@@ -245,6 +245,7 @@ async function api(req, res, url) {
     const b = await readBody(req);
     const clean = (s) => String(s || "").trim().slice(0, 40);
     let addItem = null;
+    let removeItem = null;
     let itemWh = null;
     if (typeof b.addItem === "string") {
       itemWh = Number(b.wh);
@@ -253,9 +254,20 @@ async function api(req, res, url) {
         return send(res, 400, { error: "Неверный склад." });
       if (!addItem) return send(res, 400, { error: "Введите название товара." });
     }
+    if (typeof b.removeItem === "string") {
+      itemWh = Number(b.wh);
+      removeItem = clean(b.removeItem);
+      if (!Number.isInteger(itemWh) || itemWh < 0 || itemWh >= db.config.whs.length)
+        return send(res, 400, { error: "Неверный склад." });
+      if (!removeItem || !db.config.itemsByWh[itemWh].includes(removeItem))
+        return send(res, 404, { error: "Товар не найден на выбранном складе." });
+      if (stock(itemWh, removeItem) !== 0)
+        return send(res, 400, { error: "Нельзя удалить товар, пока на складе есть остаток." });
+    }
     if (Array.isArray(b.whs) && b.whs.length === 3) db.config.whs = b.whs.map((w, i) => clean(w) || db.config.whs[i]);
     if (addItem && !db.config.itemsByWh[itemWh].includes(addItem))
       db.config.itemsByWh[itemWh].push(addItem);
+    if (removeItem) db.config.itemsByWh[itemWh] = db.config.itemsByWh[itemWh].filter((item) => item !== removeItem);
     save();
     return send(res, 200, db.config);
   }
